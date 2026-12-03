@@ -53,6 +53,24 @@ executables += [
                 'import' : ['systemd-sysupdate'],
                 'conditions' : ['ENABLE_SYSUPDATE'],
         },
+        fuzz_template + {
+                'sources' : files(
+                        'fuzz-sysupdate-pattern.c',
+                        'sysupdate-cache.c',
+                        'sysupdate-cleanup.c',
+                        'sysupdate-instance.c',
+                        'sysupdate-partition.c',
+                        'sysupdate-pattern.c',
+                        'sysupdate-resource.c',
+                        'sysupdate-transfer.c',
+                ),
+                'import' : ['systemd-sysupdate'],
+                'conditions' : ['ENABLE_SYSUPDATE'],
+                'dependencies' : [
+                        libfdisk_cflags,
+                        libopenssl_cflags,
+                ],
+        },
 ]
 
 if conf.get('ENABLE_SYSUPDATED') == 1
