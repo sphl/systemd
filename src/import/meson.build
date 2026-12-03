@@ -92,6 +92,18 @@ executables += [
                 'sources' : files('fuzz-qcow2.c'),
                 'import' : ['systemd-importd'],
         },
+        fuzz_template + {
+                'sources' : files(
+                        'fuzz-pull-oci.c',
+                        'pull-common.c',
+                        'pull-job.c',
+                ),
+                'import' : ['systemd-importd'],
+                'dependencies' : [
+                        libcurl_cflags,
+                        libopenssl_cflags,
+                ],
+        },
 ]
 
 install_data('org.freedesktop.import1.conf',
